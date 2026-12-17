@@ -12,7 +12,7 @@ namespace UnitTests
         [ClassInitialize]
         public static void Initialize(TestContext context)
         {
-            _virusTotal = new VirusTotal(ConfigurationManager.AppSettings["ApiKey"]);
+            _virusTotal = new VirusTotal(TestApiKey.Get());
         }
 
         [TestMethod]

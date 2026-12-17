@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirusTotal.NET Client", "Vi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirusTotal.NET.Tests.Integration", "VirusTotal.NET.Tests.Integration\VirusTotal.NET.Tests.Integration.csproj", "{B152B447-5D4F-4E47-9E4B-DBFF1F63ABEA}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VirusTotal.NET.Tests", "VirusTotal.NET.Tests\VirusTotal.NET.Tests.csproj", "{D5E7E660-B778-4FD4-A1D1-BFF35C092A7A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -34,6 +36,12 @@ Global
 		{B152B447-5D4F-4E47-9E4B-DBFF1F63ABEA}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B152B447-5D4F-4E47-9E4B-DBFF1F63ABEA}.ReleaseOfficial|Any CPU.ActiveCfg = ReleaseOfficial|Any CPU
 		{B152B447-5D4F-4E47-9E4B-DBFF1F63ABEA}.ReleaseOfficial|Any CPU.Build.0 = ReleaseOfficial|Any CPU
+		{D5E7E660-B778-4FD4-A1D1-BFF35C092A7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5E7E660-B778-4FD4-A1D1-BFF35C092A7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5E7E660-B778-4FD4-A1D1-BFF35C092A7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D5E7E660-B778-4FD4-A1D1-BFF35C092A7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D5E7E660-B778-4FD4-A1D1-BFF35C092A7A}.ReleaseOfficial|Any CPU.ActiveCfg = ReleaseOfficial|Any CPU
+		{D5E7E660-B778-4FD4-A1D1-BFF35C092A7A}.ReleaseOfficial|Any CPU.Build.0 = ReleaseOfficial|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
