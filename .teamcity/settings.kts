@@ -9,13 +9,18 @@ import jetbrains.buildServer.configs.kotlin.v2019_2.triggers.schedule
 import jetbrains.buildServer.configs.kotlin.v2019_2.vcs.GitVcsRoot
 
 project {
-    buildType(VirusTotalNet)
-    buildType(VirusTotalNetSchd)
-    buildType(VirusTotalNetQA)
+    params {
+        // Blocks the key set on the Root project, so that builds don't call the live VirusTotal service.
+        param("env.VIRUSTOTAL_API_KEY", "")
+    }
+
+    buildType(VirusTotalNET)
+    buildType(VirusTotalNETSchd)
+    buildType(VirusTotalNETQA)
 }
 
-object VirusTotalNet : BuildType({
-    id = AbsoluteId("VirusTotalNet")
+object VirusTotalNET : BuildType({
+    id = AbsoluteId("VirusTotalNET")
     name = "Build (Unit Tests)"
 
     templates(AbsoluteId("SlackNotificationTemplate"))
@@ -25,7 +30,7 @@ object VirusTotalNet : BuildType({
 
     params {
         param("env.vcsroot.branch", "%vcsroot.branch%")
-        param("env.Git_Branch", "%teamcity.build.vcs.branch.VirusTotalNet_VirusTotalNetVcsRoot%")
+        param("env.Git_Branch", "%teamcity.build.vcs.branch.VirusTotalNET_VirusTotalNETVcsRoot%")
         param("teamcity.git.fetchAllHeads", "true")
     }
 
@@ -82,8 +87,8 @@ object VirusTotalNet : BuildType({
     }
 })
 
-object VirusTotalNetSchd : BuildType({
-    id = AbsoluteId("VirusTotalNetSchd")
+object VirusTotalNETSchd : BuildType({
+    id = AbsoluteId("VirusTotalNETSchd")
     name = "Build (Scheduled Integration Testing)"
 
     templates(AbsoluteId("SlackNotificationTemplate"))
@@ -93,7 +98,7 @@ object VirusTotalNetSchd : BuildType({
 
     params {
         param("env.vcsroot.branch", "%vcsroot.branch%")
-        param("env.Git_Branch", "%teamcity.build.vcs.branch.VirusTotalNet_VirusTotalNetVcsRoot%")
+        param("env.Git_Branch", "%teamcity.build.vcs.branch.VirusTotalNET_VirusTotalNETVcsRoot%")
         param("teamcity.git.fetchAllHeads", "true")
     }
 
@@ -139,8 +144,8 @@ object VirusTotalNetSchd : BuildType({
     }
 })
 
-object VirusTotalNetQA : BuildType({
-    id = AbsoluteId("VirusTotalNetQA")
+object VirusTotalNETQA : BuildType({
+    id = AbsoluteId("VirusTotalNETQA")
     name = "Build (SonarQube)"
 
     templates(AbsoluteId("SlackNotificationTemplate"))
@@ -150,7 +155,7 @@ object VirusTotalNetQA : BuildType({
 
     params {
         param("env.vcsroot.branch", "%vcsroot.branch%")
-        param("env.Git_Branch", "%teamcity.build.vcs.branch.VirusTotalNet_VirusTotalNetVcsRoot%")
+        param("env.Git_Branch", "%teamcity.build.vcs.branch.VirusTotalNET_VirusTotalNETVcsRoot%")
         param("env.SONARQUBE_ID", "virustotal.net")
         param("teamcity.git.fetchAllHeads", "true")
     }
@@ -198,7 +203,7 @@ object VirusTotalNetQA : BuildType({
     }
 
     dependencies {
-        dependency(VirusTotalNet) {
+        dependency(VirusTotalNET) {
             snapshot {
                 onDependencyFailure = FailureAction.FAIL_TO_START
                 synchronizeRevisions = true
