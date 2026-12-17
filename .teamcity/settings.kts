@@ -73,9 +73,9 @@ object VirusTotalNet : BuildType({
 
     features {
         pullRequests {
-            provider = gitlab {
+            provider = github {
                 authType = token {
-                    token = "%system.GitLabPAT%"
+                    token = "%system.GitHubPAT%"
                 }
             }
         }
