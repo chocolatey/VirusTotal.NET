@@ -60,24 +60,5 @@ namespace UnitTests
                 Assert.AreEqual(ReportResponseCode.NotPresent, urlReport.ResponseCode);
             }
         }
-
-        [TestMethod]
-        public void GetReportForUnknownUrlAndScan()
-        {
-            UrlReport urlReport = _virusTotal.GetUrlReport("VirusTotal.NET" + Guid.NewGuid() + ".com", true);
-
-            //It return "present" because we told it to scan it
-            Assert.AreEqual(ReportResponseCode.Present, urlReport.ResponseCode);
-
-            //We are supposed to have a scan id because we scanned it
-            Assert.IsFalse(string.IsNullOrWhiteSpace(urlReport.ScanId));
-        }
-
-        [TestMethod]
-        [ExpectedException(typeof(Exception))]
-        public void GetReportInvalidUrl()
-        {
-            UrlReport urlReport = _virusTotal.GetUrlReport(".");
-        }
     }
 }

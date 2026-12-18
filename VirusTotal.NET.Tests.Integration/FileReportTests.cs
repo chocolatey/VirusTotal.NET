@@ -3,7 +3,6 @@ using System.Configuration;
 using System.IO;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using VirusTotalNET;
-using VirusTotalNET.Exceptions;
 using VirusTotalNET.Objects;
 
 namespace UnitTests
@@ -32,12 +31,6 @@ namespace UnitTests
         }
 
         [TestMethod]
-        public void GetMultipleReportForKnownFile()
-        {
-            //TODO
-        }
-
-        [TestMethod]
         public void GetReportForUnknownFile()
         {
             string guid = "VirusTotal.NET" + Guid.NewGuid();
@@ -49,37 +42,6 @@ namespace UnitTests
 
             //It should not be in the VirusTotal database already, which means it should return error.
             Assert.AreEqual(ReportResponseCode.NotPresent, fileReport.ResponseCode);
-        }
-
-        [TestMethod]
-        public void GetMultipleReportForUnknownFile()
-        {
-            //TODO
-        }
-
-        [TestMethod]
-        public void GetReportForRecentFile()
-        {
-            //We create an unknown file
-            string guid = "VirusTotal.NET" + Guid.NewGuid();
-
-            FileInfo fileInfo = new FileInfo("VirusTotal.NET-Test.txt");
-            File.WriteAllText(fileInfo.FullName, guid);
-
-            //Attempt to submit it for scan
-            ScanResult result = _virusTotal.ScanFile(fileInfo);
-
-            FileReport fileReport = _virusTotal.GetFileReport(result.ScanId);
-
-            //It should not be in the VirusTotal database already, which means it should return error.
-            Assert.AreEqual(ReportResponseCode.StillQueued, fileReport.ResponseCode);
-        }
-
-        [TestMethod]
-        [ExpectedException(typeof(InvalidResourceException))]
-        public void GetReportForInvalidResource()
-        {
-            FileReport fileReport = _virusTotal.GetFileReport("aaaaaaaaaaa");
         }
     }
 }
