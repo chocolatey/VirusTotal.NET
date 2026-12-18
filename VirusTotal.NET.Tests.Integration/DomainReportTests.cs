@@ -17,6 +17,12 @@ namespace UnitTests
             _virusTotal = new VirusTotal(TestApiKey.Get());
         }
 
+        [TestInitialize]
+        public void WaitForTheRateLimit()
+        {
+            RateLimit.Wait();
+        }
+
         [TestMethod]
         public void GetDomainReportKnownDomain()
         {

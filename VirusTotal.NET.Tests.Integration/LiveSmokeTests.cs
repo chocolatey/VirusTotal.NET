@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Threading;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using VirusTotalNET;
 using VirusTotalNET.Objects;
@@ -23,10 +22,6 @@ namespace UnitTests
     [TestCategory("Smoke")]
     public class LiveSmokeTests
     {
-        //The public API allows 4 requests a minute, so keep at least 16 seconds between requests.
-        private static readonly TimeSpan MinimumGap = TimeSpan.FromSeconds(16);
-
-        private static DateTime _lastRequestUtc = DateTime.MinValue;
         private static VirusTotal _virusTotal;
 
         //MD5 and SHA256 of the EICAR test file. See http://www.eicar.org/86-0-Intended-use.html
@@ -39,12 +34,8 @@ namespace UnitTests
             //Get() marks the test inconclusive without a key, before any waiting happens.
             _virusTotal = new VirusTotal(TestApiKey.Get());
 
-            TimeSpan wait = _lastRequestUtc + MinimumGap - DateTime.UtcNow;
-
-            if (wait > TimeSpan.Zero)
-                Thread.Sleep(wait);
-
-            _lastRequestUtc = DateTime.UtcNow;
+            //The public API allows 4 requests a minute, so wait for the shared limiter.
+            RateLimit.Wait();
         }
 
         [TestMethod]

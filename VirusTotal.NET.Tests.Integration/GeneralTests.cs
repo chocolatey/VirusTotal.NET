@@ -7,6 +7,12 @@ namespace UnitTests
     [TestClass]
     public class GeneralTests
     {
+        [TestInitialize]
+        public void WaitForTheRateLimit()
+        {
+            RateLimit.Wait();
+        }
+
         [TestMethod]
         [ExpectedException(typeof(AccessDeniedException))]
         public void UnauthorizedScan()
